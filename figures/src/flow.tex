@@ -1,0 +1,77 @@
+% Figure: typical analytical flow as a sequence diagram (style of Figure 2 of the main article).
+% Build: tectonic flow.tex && pdftocairo -svg flow.pdf ../FigureS2.svg, then add a white background rect (dark-mode readers)
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{anaC}{RGB}{230,159,0}   \definecolor{anaF}{RGB}{251,241,217}
+\definecolor{inkC}{RGB}{52,58,66}     \definecolor{lineC}{RGB}{128,134,142}
+\definecolor{softF}{RGB}{245,244,240}
+\definecolor{sampC}{RGB}{0,114,178}  \definecolor{sampF}{RGB}{217,234,243}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\sffamily\small, text=inkC,
+  head/.style={draw=lineC!70, fill=softF, rounded corners=1.5pt, minimum width=31mm, minimum height=13mm,
+               align=center, inner sep=1.5pt},
+  life/.style={draw=lineC!60, dashed, line width=0.5pt},
+  msg/.style={-{Stealth[length=2.4mm]}, draw=lineC, line width=0.7pt},
+  ret/.style={-{Stealth[length=2.4mm]}, draw=lineC, line width=0.7pt, dashed},
+  lab/.style={font=\sffamily\footnotesize, text=inkC, fill=white, inner sep=1pt},
+  stepc/.style={circle, draw=anaC!85!black, fill=anaF, text=anaC!60!black, font=\sffamily\footnotesize\bfseries,
+               inner sep=0.6pt, minimum size=6mm},
+  act/.style={draw=lineC!70, fill=white, minimum width=2.6mm, inner sep=0}]
+
+% lifeline positions
+\def\U{0} \def\A{56} \def\Q{94} \def\O{130} \def\W{166} \def\F{204}
+\def\top{0} \def\bot{-118}
+
+% infrastructure frame
+\fill[anaF!35, rounded corners=3pt] (36,9.5) rectangle (222,\bot-9);
+\draw[anaC!80, dashed, line width=1pt, rounded corners=3pt] (36,9.5) rectangle (222,\bot-9);
+\node[anchor=south west, font=\sffamily\small\bfseries, text=anaC!80!black] at (37.5,\bot-8.5)
+  {INFRASTRUCTURE LAYER \,{\normalfont$\cdot$ servers and services that run the work}};
+
+% heads
+\node[head, draw=sampC!75, fill=sampF] (u) at (\U,0) {\textbf{User}\\[1pt]\footnotesize web browser};
+\node[head] (a) at (\A,0) {\textbf{Application server}\\[1pt]\footnotesize CMDBuild and bitw2};
+\node[head] (q) at (\Q,0) {\textbf{Job queue}\\[1pt]\footnotesize job documents};
+\node[head] (o) at (\O,0) {\textbf{Orchestrator}\\[1pt]\footnotesize Jenkins};
+\node[head] (w) at (\W,0) {\textbf{Workers}\\[1pt]\footnotesize Nextflow and Docker};
+\node[head] (f) at (\F,0) {\textbf{Shared filesystem}\\[1pt]\footnotesize reads, assemblies, results};
+
+% lifelines
+\foreach \x/\n in {\U/u,\A/a,\Q/q,\O/o,\W/w,\F/f} \draw[life] (\n.south) -- (\x,\bot);
+
+% activations
+\node[act, minimum height=22mm, anchor=north] at (\A,-12) {};
+\node[act, minimum height=60mm, anchor=north] at (\O,-34) {};
+\node[act, minimum height=30mm, anchor=north] at (\W,-48) {};
+\node[act, minimum height=22mm, anchor=north] at (\A,-88) {};
+
+% (i) request and queue
+\draw[msg] (\U,-14) -- node[lab, above=0.3mm] {request an analysis on selected samples} (\A-1.3,-14);
+\draw[msg] (\A+1.3,-26) -- node[lab, above=0.3mm] {write job document} (\Q,-26);
+\node[stepc] at (-12,-20) {i};
+
+% (ii) orchestrator reads queue, dispatches
+\draw[msg] (\O-1.3,-38) -- node[lab, above=0.3mm] {read the queue} (\Q,-38);
+\draw[msg] (\O+1.3,-50) -- node[lab, above=0.3mm] {dispatch job} (\W-1.3,-50);
+\node[stepc] at (-12,-44) {ii};
+
+% (iii) workers run versioned steps
+\draw[msg] (\W+1.3,-58) -- ++(10,0) -- ++(0,-6) node[lab, right=0.5mm, pos=0.5, align=left]
+  {fetch code at its revision,\\pull container images,\\run versioned steps} -- (\W+1.3,-64);
+\node[stepc] at (-12,-61) {iii};
+
+% (iv) results to the shared filesystem
+\draw[msg] (\W+1.3,-74) -- node[lab, above=0.3mm] {write result files} (\F,-74);
+\draw[ret] (\W-1.3,-78) -- node[lab, above=0.3mm] {job completed} (\O+1.3,-78);
+\node[stepc] at (-12,-76) {iv};
+
+% (v) records and report to the user
+\draw[ret] (\O-1.3,-90) -- node[lab, above=0.3mm] {execution status} (\A+1.3,-90);
+\draw[msg] (\A+1.3,-100) -- node[lab, above=0.3mm, pos=0.72] {read results} (\F,-100);
+\draw[ret] (\A-1.3,-108) -- node[lab, above=0.3mm] {results} (\U,-108);
+\node[stepc] at (-12,-100) {v};
+\end{tikzpicture}
+\end{document}

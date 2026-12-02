@@ -1,0 +1,67 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the article below."
+title: "GENPAT: Anatomy of a Cooperative One Health Genomic Surveillance Platform — supplementary material"
+type: dataset
+repository-code: "https://github.com/genpat-it/genpat-paper-supplementary"
+authors: &authors
+  - given-names: Andrea
+    family-names: de Ruvo
+    email: a.deruvo@izs.it
+    orcid: "https://orcid.org/0000-0001-6836-3455"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy; Gran Sasso Science Institute (GSSI), L'Aquila, Italy"
+  - given-names: Claire
+    family-names: Barbasch
+    orcid: "https://orcid.org/0009-0008-1544-9499"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+  - given-names: Andrea
+    family-names: Bucciacchio
+    orcid: "https://orcid.org/0000-0002-2083-5043"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+  - given-names: Cesare
+    family-names: Cammà
+    orcid: "https://orcid.org/0000-0002-7547-1195"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+  - given-names: Pierluigi
+    family-names: Castelli
+    orcid: "https://orcid.org/0000-0001-6518-1752"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy; Università degli Studi di Teramo (UNITE), Teramo, Italy"
+  - given-names: Alessandro
+    family-names: De Luca
+    orcid: "https://orcid.org/0009-0000-4653-521X"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+  - given-names: Monica
+    family-names: Ferrilli
+    orcid: "https://orcid.org/0009-0008-3436-7894"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+  - given-names: Iolanda
+    family-names: Mangone
+    orcid: "https://orcid.org/0000-0002-6716-091X"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+  - given-names: Nicolas
+    family-names: Radomski
+    orcid: "https://orcid.org/0000-0002-7480-4197"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+  - given-names: Lucia
+    family-names: Scarnecchia
+    orcid: "https://orcid.org/0009-0000-8677-6210"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+  - given-names: Adriano
+    family-names: Di Pasquale
+    orcid: "https://orcid.org/0000-0002-9328-3972"
+    affiliation: "Istituto Zooprofilattico Sperimentale dell'Abruzzo e del Molise \"G. Caporale\" (IZSAM), Teramo, Italy"
+keywords:
+  - One Health
+  - genomic surveillance
+  - whole genome sequencing
+  - bioinformatics platform
+  - GENPAT
+preferred-citation:
+  type: article
+  title: "GENPAT: Anatomy of a Cooperative One Health Genomic Surveillance Platform"
+  authors: *authors
+  journal: "Veterinaria Italiana"
+  volume: 62
+  issue: 4
+  year: 2026
+  doi: "10.12834/VetIt.4098.42296.1"
+  url: "https://doi.org/10.12834/VetIt.4098.42296.1"
